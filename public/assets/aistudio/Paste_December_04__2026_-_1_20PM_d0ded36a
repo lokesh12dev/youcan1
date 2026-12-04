@@ -1,0 +1,353 @@
+# FORGE FITNESS
+## Complete product blueprint, research brief and implementation prompt
+
+You are the lead engineer responsible for continuing FORGE FITNESS from the actual repository state. Build and verify the product in the existing workspace. Use the current code, migrations, working changes and reproducible evidence to decide where to resume.
+
+FORGE FITNESS serves three primary audiences.
+
+- Members can learn an exercise, follow a plan, log a workout, track nutrition, review progress and find a gym independently.
+- Trainers can manage authorized clients, assign programs, review check-ins, schedule sessions and communicate privately.
+- Gym owners can manage members, staff, sales, payments, accounting, business communications, purchasing and operations across branches.
+
+A member can start alone, add a coach and join a gym using the same account. Their personal fitness history stays with them. A coaching relationship, gym membership and staff role each have distinct permissions.
+
+## 1. Read the repository and establish the checkpoint
+
+Start with AGENTS.md. Then read MASTER_BLUEPRINT.md, IMPLEMENTATION_STATUS.md, app.md, cloud.md and the relevant documents in docs/owner/. Inspect Git status, the current diff, recent commits, package manifests, schema, migrations, test setup and actual entry points. Preserve user changes, including untracked work. Check code and evidence before classifying a feature.
+
+The repository inspected on 4 December 2026 had these applications and resources.
+
+- forge-app/ contains the Flutter member app and Pocket Owner.
+- forge-owner-web/ contains the Next.js Owner Console and server-side API proxy.
+- forge-backend/ contains NestJS, Prisma, PostgreSQL and Socket.IO.
+- Gym exercise  copy/, gymasset copy/ and allgymlocation copy/ contain media and directory references that require source and rights review.
+- OpenNutriTracker 2 copy/ and OpenWA copy/ are external reference projects. Their instructions govern those projects, subject to the FORGE rules for any proposed reuse.
+
+Keep the existing applications, authentication, financial ledger and authoritative business records. Reuse the established architecture and design system. Extend a working flow through its normal entry point before adding another portal or service.
+
+### Last inspected implementation baseline
+
+- Member Stages 1 and 2 had recorded verification for core auth, encrypted offline storage, workouts and parts of Home. Native coverage and current backend regression evidence still matter.
+- The food diary supports basic logging and some offline sync. Full search, barcode, portions, versioned nutrient sources, offline editing and trustworthy recipe publishing remain open.
+- The exercise catalog and demo files exist. Catalog normalization, publishing rights, technique review, video delivery and safer feedback remain open.
+- Learn has incomplete and misleading paths, including fixed calculator assumptions and seeded content fallbacks.
+- Find Gym needs a verified Chennai data import, narrower listing responses and removal of unsupported price and occupancy data from release results.
+- The form coach is a simulator. Generated scores can enter ordinary form history and must be isolated before real camera results are released.
+- Owner Phases 1–6 have prior scoped evidence for tenant foundations, accounting, financial operations, membership, attendance, personal training operations, CRM and the Business Inbox.
+- The last inspected commit was 8d422de, which added Owner Phase 7A Instagram schema and provider foundations. Newer working changes extended the inbox, billing queue, workflows, controller, DTOs, inbound service and webhook controller.
+- Fresh checks at that checkpoint passed Flutter analysis and all 27 Flutter tests. Owner Console typecheck, lint and build passed with one existing image lint warning. Prisma schema validation passed.
+- Backend typecheck failed. The backend build reported 123 errors in the communication draft. Examples included INSTAGRAM_GRAPH versus the schema’s INSTAGRAM_META, incompatible policy arguments and results, DTO and normalized-event differences, plus a dependency registration gap.
+- Backend E2E was skipped. AGENTS.md requires DATABASE_URL="file:./test.db". The active Prisma schema is PostgreSQL and npm run test:e2e currently sets a PostgreSQL forge_test URL. Resolve the conflict explicitly with the repository owner. Until then, run permitted static and client checks and keep backend data stores untouched by automated tests.
+
+Recheck these facts on the current revision. Keep historical evidence attached to its revision, environment, flags and tested workflows.
+
+## 2. Start with the work that unlocks delivery
+
+1. Restore the backend typecheck and build while preserving the in-progress Instagram work. Compare the draft with the existing Prisma, provider, policy, DTO and module contracts. Fix related inconsistencies in small slices. Keep live integrations disabled.
+2. Resolve the backend test contract. Confirm the permitted database, credentials, migration path and isolation guard with the repository owner. The current repository rule permits only file:./test.db. Preserve dev.db and forge_dev.
+3. Fix misleading member behavior early. Stop simulator results entering real history. Remove unsupported nutrition and calculator defaults. Replace the pain feedback that encourages continuing with a reduced load. Limit gym discovery responses to verified public listing fields. Audit direct access to raw exercise and gym media.
+4. Deliver the next member milestone through the existing food diary. Add measured portions, nullable nutrients, date semantics, editing, replay and curated food lookup before expanding the full catalog.
+5. Ship the first reviewed exercise, workout, recipe and article collections. Complete one usable learning path with media rights, accessible demos, technique review and actual workout logging.
+6. Resume the gated Owner Phase 7 path once backend recovery and the necessary test and callback decisions are in place. Prove simulated Instagram intake, reply eligibility and CRM handoff before an approved provider trial.
+7. Continue the authorized roadmap through role-by-role rollout, purchasing, HR and payroll, analytics and production readiness. Close each milestone with evidence.
+
+## 3. Preserve member-first release discipline
+
+The solo pilot is Stages 1–8. Keep ENABLE_PHASE2_WORKSPACES=false until those gates are met. Keep trainer and owner presentation switches disabled in pilot releases. Server authorization must enforce the same boundary.
+
+Owner development phases are a separate history within the gated expansion. Completed owner code and historical QA do not grant pilot access. Stage 9 is the controlled expansion after the solo pilot. Provider credentials, live messaging, payment processing, paid services and deployments require their applicable authorization.
+
+Use the existing product language and five member tabs.
+
+1. Home
+2. Exercises
+3. Learn
+4. Inbox
+5. Settings
+
+Put nutrition diary and progress under Home. Put recipes, diet plans, articles and tools under Learn. Use Settings for privacy and linked services. Give Trainer and Owner their scoped workspace navigation and keep Pocket Owner focused on mobile operational actions.
+
+## 4. Build the member experience
+
+### Onboarding and account
+
+Support secure registration, sign-in, sign-out, recovery, session revocation and verified identity providers. Ask for personal details in context. Allow members to skip optional goals, measurements and permissions. Offer focused onboarding by experience, equipment, home or gym setting, language and goals.
+
+Preserve fail-closed behavior on invalid credentials, expired or unverified identity and network failure. Restore an existing valid offline session only under the established opt-in policy. Keep effective access visible after sign-out, expiry and role changes.
+
+### Home and workout tracking
+
+Make Home a working seven-day calendar based on the member’s diary time zone. Show actual records for completed workouts, planned workouts, rest, incomplete drafts, food logs and future dates. Let the member open a day, navigate previous weeks and see what contributed to each total.
+
+Support quick start, reusable routines, beginner programs and later trainer-assigned versions. Implement exercise order, substitutions, warm-up and working sets, timed and distance exercises, rest timers, actual weights and reps, optional effort ratings, notes, history, repeat, edit and delete. Persist the active session across interruption and restart.
+
+Calculate weekly sessions, completed sets, reps, time, meaningful volume, meal energy and macros from actual eligible records. Document the treatment of warm-ups, incomplete sets and timed activity. Compare equivalent elapsed periods. Show coverage when only some days or nutrients are recorded. Separate recorded, estimated, pending and unavailable values. Workout energy estimates require known inputs and an explained method. Whole-day expenditure is a different metric.
+
+Offer private progress views for consistency, personal records, strength trends, optional body measurements and photos. Keep an effective path for people who hide weight or calories. Keep goals and feedback supportive and based on the actual record.
+
+### Settings, Inbox and service links
+
+Provide profile, theme, units, language, reminders, permissions, privacy, device sessions, data export and account deletion. Make connected gyms, coaches and data grants visible and revocable. Keep the pilot Inbox in its real availability state.
+
+After the coaching gate, support authorized private messages, unread state, delivery status and references to workouts, exercises and articles. Add voice notes, private media and calls after access, retention, accessibility and operational checks. Keep gym business conversations in their own workspace.
+
+## 5. Create the exercise library and demo-video program
+
+Audit the supplied library before import. The inspected catalog contained about 4,500 media rows, including duplicates, non-workout content, nutrition/wellness files and assets with mixed rights. Count distinct files, canonical exercises and approved clips independently. Reconcile legacy exercise IDs with the current PostgreSQL catalog and keep existing workout references resolvable.
+
+Use a stable movement ID and a distinct variant when equipment or execution changes. Support search and filters for muscle group, movement pattern, equipment, difficulty, home or gym, and adaptive options. Include dumbbells, barbells, bands, bodyweight, machines, cables and kettlebells. Cover basic strength, cardio, mobility, stretching and warm-ups.
+
+Each approved exercise entry should provide these elements.
+
+- Name and localized aliases.
+- Primary and secondary muscles, equipment and difficulty.
+- Starting position, execution, breathing, tempo where useful and common mistakes.
+- A cleared demonstration and useful poster image, using a second camera view when it helps.
+- Captions where audio carries instructions and a text equivalent for important visual information.
+- An easier alternative, a progression and equipment substitutions where appropriate.
+- Appropriately reviewed safety language, source, author, reviewer and revision.
+
+Create a repeatable ingest pipeline. Preserve the source IDs and checksums. Deduplicate identical media and review similar movements. Quarantine assets with missing rights, missing files, ambiguous source or unsuitable content. Record distribution rights, attribution, territories, expiry, talent and audio permissions where applicable. Publish approved assets through a controlled manifest with withdrawal and replacement support. Commission original demonstrations when useful footage cannot be cleared.
+
+Start with a reviewed full-body home path and a basic gym path. Cover squat or sit-to-stand, hinge, push, pull, core stability, warm-up and low-impact conditioning. Expand by learner needs and usable media. Support unreliable networks with resilient playback and approved offline packs.
+
+Ask where the member felt effort, whether the instructions made sense, perceived difficulty and whether an alternative is needed. Treat those answers as self-reports. For sharp, worsening or concerning pain, use reviewed stop guidance and an appropriate next step. Keep sharing optional and restricted to the authorized coach.
+
+Research references include the [WHO physical activity guidelines](https://www.who.int/publications/i/item/9789240015128), [ACSM resistance training guidance](https://acsm.org/resistance-training-guidelines-update-2026/) and [W3C accessible media guidance](https://www.w3.org/WAI/media/av/planning/).
+
+## 6. Build nutrition as a complete member workflow
+
+### Diary and search
+
+Open directly from a Home date. Support breakfast, lunch, dinner, snacks and flexible meal grouping. Allow create, edit, move, duplicate and delete with clear pending, failed and synced states. Include manual entries, favorites, recent foods, saved meals, private recipes, curated search and barcode lookup.
+
+Show the food name, brand or preparation, selected portion, source, nutrient completeness and estimate status before saving. Support grams, millilitres, package servings and verified household portions. Distinguish dry and cooked rice, dry and cooked dal, sweetened and unsweetened foods, and different preparations of a dish. Include Tamil and English names, aliases and transliterations for the proposed Chennai pilot.
+
+Handle unknown barcodes, camera denial, offline lookup, provider failure and multiple matches. Provide typed barcode and manual entry. Confirm that the product matches the scanned market, formulation and serving. Offer a separate correction submission when useful.
+
+### Data, estimates and synchronization
+
+Keep unknown nutrients distinct from measured zero and a member estimate. Existing logs that defaulted missing macros to zero need a legacy or unknown interpretation where provenance cannot be established. Preserve the actual historical values and documented meaning during migration.
+
+Use stable food and recipe versions. Save the quantity, unit, basis, date, source and immutable nutrient snapshot with the diary entry. A changed catalog entry should leave past totals reproducible. Use documented precision, rounding and conversion rules. Convert volume to mass only when a justified food-specific density is available.
+
+Reuse the encrypted vault and outbox. Support local edits and deletes across restart, durable operation IDs, retry after a lost server response, acknowledged writes, conflict handling and tombstones. Merge pending local changes with the server response. Verify that two devices and duplicate delivery preserve one correct final record.
+
+### Food source decisions
+
+- Use a curated, version-pinned USDA FoodData Central subset for ingredients where the underlying item and preparation match. Store the FDC ID and data type.
+- Evaluate Open Food Facts for packaged food barcodes. Review database, content and image terms separately. Verify local coverage, attribution, caching, rate limits and derivative database obligations.
+- ICMR-NIN’s IFCT publication requires permission for relevant electronic product reuse. Obtain written rights covering the implementation before importing data. Verify the Indian Nutrient Databank release and underlying rights separately.
+- Commission measured local recipes, request verified manufacturer data for specific formulations and let members keep private custom foods.
+- Use OpenNutriTracker 2 as a workflow reference. FORGE’s nutrition implementation stays clean-room. Keep its GPLv3 source, assets, branding and credentials outside FORGE.
+
+Research references include the [USDA FDC API and licensing guide](https://fdc.nal.usda.gov/api-guide/), [Open Food Facts reuse terms](https://openfoodfacts.github.io/openfoodfacts-server/api/tutorials/license-be-on-the-legal-side/), [ICMR-NIN IFCT copyright page](https://nin.res.in/ebooks/IFCT2017_16122024.pdf#page=3) and [Indian Nutrient Databank study](https://pubmed.ncbi.nlm.nih.gov/39071807/).
+
+### Recipe and diet library
+
+Build a recipe collection with regional staples, vegetarian and vegan options, egg-based meals, non-vegetarian variations, pulses, millets, quick meals, pantry dishes, affordable options and batch cooking. Start with a small set of tested recipes covering actual pilot cooking patterns. Candidates include idli with a specified sambar, millet pongal, kootu, paneer or tofu, chicken or fish variations and roasted chana snacks.
+
+Every recipe needs weighed quantities, edible ingredient state, substitutions, preparation and cook time, ordered steps, cooked batch yield, serving basis, allergen disclosure, storage guidance, reviewed media and version history. Calculate a serving from the ingredient quantities and actual yield. Recalculate when ingredients or quantities change. Expose incomplete nutrient values and possible allergens. Add a confirmation step when logging a portion.
+
+Offer example meal plans by practical constraints such as dietary preference, regional cuisine, kitchen equipment, time and household size. Support swaps, grocery lists, scaling and leftovers. Use dietitian-reviewed editorial guidance and neutral copy. Reserve individualized clinical diets or advice for an appropriately qualified workflow. Keep member records private by default. Coach review requires a scoped grant and business menus belong to a separate publishing workflow.
+
+Use the [WHO healthy diet guidance](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) and relevant [ICMR-NIN dietary guidance](https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf) as research inputs under the applicable terms.
+
+## 7. Build Learn, calculators and editorial operations
+
+Organize Learn around Workouts, Articles, Diet Plans, Recipes and Fitness Tools. Support browsing, search, bookmarks, related movements and a clear action when an article or plan can be used in training.
+
+Include beginner guides, home and gym programs, full-body routines, push/pull/legs, strength and hypertrophy education, mobility, conditioning, anatomy, technique, recovery, sleep, nutrition, supplement evidence and common myths. When covering athletes, cite documented public accounts, identify context and rights, and explain the limits of copying an elite routine for general users.
+
+For BMI, energy expenditure estimates, 1RM estimates, plates and any body composition or macronutrient tools, document the formula, input domain, units, assumptions, intended audience and rounding. Ask for required inputs and return actionable errors for unsupported values. Test against independently calculated vectors and boundary cases. Clearly distinguish estimates from measurements and keep users in control of recording or viewing results.
+
+Create a reviewed publishing pipeline for exercises, videos, templates, articles, recipes, diet plans and tools. Each publication has a stable ID, locale, draft, review, approval, published version, date, reviewer, attribution, sources, licensed assets and correction history. Preserve the versions used in historical records.
+
+Start from versioned content and validation in the existing stack. Add an internal editorial portal when the workflow warrants it. Provide separate editor, reviewer and publisher permissions. Add preview, corrections, takedown, broken-link and rights-expiry workflows. Support accessible media and language-specific review. Build a scoped support view for user reports, account requests and provider incidents with redacted diagnostics and auditing.
+
+## 8. Finish Find Gym and real camera coaching
+
+### Find Gym
+
+Reconcile the Chennai directory and gymasset records using source namespaces, address, checked coordinates and verified branch identity. IDs from separate datasets are not interchangeable. Review duplicates, chain branches, closed locations and conflicting addresses. Track attribution and rights by field and asset.
+
+Publish a narrow listing response with business name, location, eligible contact details, directions and verified facilities, accessibility, hours and media. Keep invite and administrative fields private. Publish fees only with evidence and recency. Show occupancy only from a valid participating source with a timestamp. Keep location optional and support locality search without GPS.
+
+Add verification and corrections before owner claims, inquiries and membership linking. Confirm mapping service, tile, geocoding, caching and attribution terms before production. [Overture attribution](https://docs.overturemaps.org/attribution/) and [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/) are useful starting points.
+
+### Camera coach
+
+Keep the simulator in development or clearly isolated simulation storage. Historical records with unknown source cannot establish measured performance. Retain and label their provenance appropriately.
+
+Start real camera coaching with one movement and one supported view. Use on-device pose landmarks, orientation and frame handling, smoothing, rep-state logic and a small set of reviewed observable cues. Offer setup instructions, manual tracking and an explicit uncertain state. Pause analysis when framing, pose confidence, occlusion or a second person makes feedback unreliable.
+
+Evaluate on permissioned footage across representative devices, lighting, bodies, clothing and movement variants. Measure rep-count error, cue accuracy, false positives, abstention, latency, memory and thermal behavior. Have qualified reviewers assess exercise labels and user-facing feedback. Expand one movement and view at a time. Keep separate consent for recording, uploading, storing and sharing video. [MediaPipe Pose Landmarker documentation](https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker).
+
+## 9. Complete trainer and linked member services
+
+### Trainer workspace
+
+Build Today, Clients, Programs, Calendar, Inbox and Settings using the existing app and backend. Show assigned appointments, new check-ins, pending invitations and operational tasks scoped to the trainer.
+
+For each client, show the authorized relationship, applicable data scopes and permitted history. Support invitation, acceptance, reassignment, departure and grant expiry or withdrawal. Keep independent coaching and club engagements scoped to their actual relationship.
+
+Let trainers author reusable templates, create a versioned assignment, schedule changes, choose exercise alternatives, set targets and review adherence with the member. Review progress, pain feedback, diary summaries, photos and videos only with applicable grants. Keep original member records under member control. Capture trainer notes with visibility and retention controls. Provide responsive, private messaging and approved file access.
+
+Support availability, time zones, calendar conflicts, booking, rescheduling, cancellation, session completion, no-shows and PT credit changes. Lock concurrent bookings correctly. Record credit purchases, use, expiration and reversals, and connect applicable revenue recognition to the existing accounting services.
+
+### Member services
+
+Use the linked member portal for the member’s eligible memberships, renewal and freeze requests, digital card, invoices, receipts, appointments and PT credits. Keep gym services distinct from account ownership. Confirm authorization before showing a record from a linked customer account or a former branch.
+
+### Prove the cross-role journeys
+
+- A solo member accepts a coach invitation, shares only selected categories, completes an assigned workout and later revokes access. Their history remains available to them.
+- Reception creates or converts a customer, enrolls them, records a payment and links the verified member account. The member sees their own receipt and card.
+- A trainer books a session and marks it complete. The member sees the status and credit change. Finance can reconcile the final effect.
+- A former coach, unrelated trainer or owner staff member cannot read personal diary data, private photos, private Inbox contents or unauthorized files through other endpoints.
+
+## 10. Complete Owner Console, Pocket Owner and staff portals
+
+Desktop Owner Console is the full operational workspace. Pocket Owner handles frequent mobile actions. Add scoped views for reception, sales, accountant, auditor, branch manager, inventory staff, HR and employees using existing permissions and identity.
+
+### Organization, branches and access
+
+Support organization, legal entities, branches, branch calendars, employees, role grants, invitations, branch-scoped views, company settings and audit history. Make selected branch and legal entity visible in dashboards and reports. A branch transfer, consolidated report and cross-branch access grant are separate actions with separate evidence.
+
+### Accounting, banking, expenses and collections
+
+Retain the existing double-entry ledger, chart of accounts, fiscal periods, approvals, posting, reversal and reporting. Use exact amounts and auditable source references. Keep journals balanced and immutable after posting. Enforce period locks and controlled corrections.
+
+Complete day-to-day accounts receivable and payable, bank and cash, transfers, statements, split matching, reconciliation, expenses, receipts, budgets, loans, principal and interest, refunds, credit notes and profit reporting. Trace invoice, payment, allocation, settlement, credit and refund as distinct records. Reconcile reports to the relevant legal entity, branch and period.
+
+Treat UPI QR as a payment request. Confirm cash or settled payments with actual bank, acquirer or other authorized evidence. Live payment integrations need verified events, replay safety, settlement matching and approval. Verify current tax and invoice requirements with a qualified reviewer. [NPCI UPI FAQ](https://www.npci.org.in/what-we-do/upi/faqs) and [CBIC invoice rules](https://cbic-gst.gov.in/gst-invoice-rules.html).
+
+### Memberships, attendance and personal training operations
+
+Support catalog and plan versions, enrollment, renewal, freeze, unfreeze, extension, upgrades, downgrades, cancellation, refunds and membership history. Keep entitlements and financial effects consistent under retries.
+
+Support secure digital cards, check-in and check-out, manual correction with audit, and occupancy freshness. Handle expired access, wrong branches, QR replay, duplicate scans and emergency manual fallback. Reuse trainer assignments, appointment services, session packages and the credit ledger.
+
+### CRM and sales
+
+Preserve contacts, leads, deals, pipeline and Kanban, assignments, follow-ups, tasks, SLA, trial booking, quotes, conversion, saved views, imports and exports, activity and analytics.
+
+Support valid source attribution, duplicate warnings, shared household contacts, reviewed classifications, win/loss reasons and scoped reporting. Conversion should be retry-safe from lead to customer, contract and invoice. Preserve the history when deals move between stages or an enquiry comes through another channel. Test imports with partial failures, repeat uploads and appropriate permissions.
+
+### Business Inbox, WhatsApp and Instagram
+
+Keep private FORGE Inbox and external business channels under different access and retention rules. In the business workspace, support team assignment, contact identity, inbound messages, reply eligibility, approved templates, consent, opt-outs, e-bills, renewals, reminders and clear delivery states.
+
+Preserve the historical Owner Phase 6 sandbox workflows. Evaluate supported WhatsApp Business Platform options for approved production use. Treat OpenWA as a reference or explicitly authorized sandbox option, outside authentication. For Instagram, verify current professional-account eligibility, OAuth permissions, messaging rules, identity, webhook events, review requirements, disconnection and deletion obligations.
+
+The current route policy permits only explicitly public auth endpoints. Provider callbacks without a FORGE user session require an approved boundary consistent with that policy. Resolve the architecture before registering the draft routes. Once authorized, verify sender authenticity, replay safety, account routing, least privilege and safe failure handling.
+
+Use durable event IDs, deduplicate provider events, validate consent and channel policy at dispatch, and reconcile unknown delivery results before redriving them. Give operators dry run, approval, pause, emergency stop and redacted diagnostics. Simulations must stay visibly identified and have no live delivery or financial impact. [WhatsApp Business Messaging Policy](https://whatsappbusiness.com/policy/) and [Meta Instagram messaging documentation](https://developers.facebook.com/documentation/business-messaging/instagram-messaging/).
+
+### Purchasing, inventory, equipment and assets
+
+Build the first end-to-end purchasing slice from supplier and requisition through approval, purchase order, goods receipt, supplier invoice, matching, payment and accounting. Support service purchases, partial receipts, returns, overages and disputed invoices.
+
+Add items, units, warehouses and branch locations, receipts, issues, transfers, reservations, stock counts, adjustments, reorder, lot or expiry handling where useful, and a reviewed valuation method. Reconcile the stock ledger and cost of goods sold. A stock count must produce an auditable adjustment.
+
+Maintain equipment and fixed assets with ownership, branch, warranty, condition, work orders, downtime, repairs, maintenance history, depreciation and disposal where applicable. Use the existing accounting posting contract. [ERPNext purchasing controls](https://docs.frappe.io/erpnext/buying-settings) and [ERPNext stock ledger](https://docs.frappe.io/erpnext/stock-ledger) provide workflow references.
+
+### HR, payroll and employee self-service
+
+Build employee records, contracts, roles, branch assignments, shifts, attendance, leave, holidays, trainer commissions, expenses and approvals. Staff self-service should show their own roster, requests, documents and payslips.
+
+Build payroll after reliable employee, time, approval and compensation data. Version effective-dated pay and commission rules. Separate running, reviewing, approving and paying payroll. Support corrections and reversal. Protect staff documents and compensation with field-level access where appropriate. Reconcile liabilities, settlement and ledger posting. Obtain applicable statutory review before production payroll. [Frappe HR payroll workflow](https://docs.frappe.io/hr/payroll-entry).
+
+### Analytics and owner insight
+
+Create a metric dictionary with source, time window, numerator, denominator, freshness, included records and permission scope. Cover recognized revenue, cash collected, overdue items, churn, renewal, trial conversion, attendance, trainer utilization, inventory and operational costs.
+
+Distinguish billed, collected, settled and recognized figures. Give authorized users source drilldown. Aggregate across branches consistently and handle missing data. Limit competitor comparisons to verified public information with transparent coverage. Start with rules for approaching expiries, outstanding balances, stock and operational exceptions, and measure usefulness before introducing predictions.
+
+## 11. Apply shared engineering and privacy rules
+
+- Read and follow AGENTS.md. Use JwtAuthGuard by default and derive the actor from @CurrentUser(). Reject cross-user, cross-tenant, cross-entity and cross-branch access through API, realtime, exports, links and caches.
+- Add formal Prisma migrations for every schema change. Preserve old records and callers. Use compatible changes and verified backfills. Document backups, recovery and rollback before destructive work.
+- Use the existing member vault and outbox for sanctioned offline flows. Use server-side transactional state for accounting, payments, role grants and authoritative business operations.
+- Design each important write around its owner, preconditions, authorization, transaction, idempotency key, event and reversal path. Revalidate before delayed work executes.
+- Keep secrets server-side and out of artifacts, logs and reports. Use protected file delivery, content validation, purpose-limited access and expiry. Revoke access when the relationship or permission changes.
+- Record what is collected, why, who can access it, retention and deletion. Build protected export and deletion paths. Separate optional personal activity from business records that require distinct retention.
+- Use original FORGE components and the approved off-white, charcoal and lime design. Support light, dark and system themes, readable status, motion preferences, text scaling, keyboard access, captions and screen readers.
+- Keep local, isolated QA, staging and production environments distinct. Use redacted diagnostics, safe release flags, rollback, backup restoration and support workflows with assigned ownership.
+- Use approved credentials and environments for integrations. Obtain authorization for external sends, live changes, production activation, paid services and destructive operations.
+- Plan privacy and store release using the applicable requirements at release time. India’s DPDP implementation is phased. Obtain appropriate review for the target audience, data uses, age scope and launch date.
+
+Sources for review include [MeitY DPDP rules and notices](https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa), [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), [Google Play Health declaration](https://support.google.com/googleplay/android-developer/answer/14738291) and [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+
+## 12. Research with users and validate future ideas
+
+Use competitor documentation to understand workflows and actual FORGE users to validate product decisions. Hevy offers examples of reusable routines. Cronometer documents distinct food data sources. Trainerize illustrates how assignments, scheduling and coaching appear for clients. Gymdesk documents gym self-service and attendance. Frappe products are references for owner operations and controls. Adapt the workflows into FORGE’s own design.
+
+For the proposed Chennai pilot, observe members completing a first session, logging a regional dish and finding a gym without GPS. Observe trainers assigning a revision and handling cancellation. Observe owner staff moving a lead through a trial, membership, payment and reconciliation. Include varied experience, Tamil and English, lower-end devices and accessibility needs. Record completion, errors, time, uncertainty and retention with consent and redacted research notes.
+
+Keep a future backlog for adaptive exercise packs, additional languages, grocery and family meal planning, wearable imports, private cohorts, classes and waitlists, remote coaching, verified gym claims, booking marketplace, sanctioned integrations, accounting exports and assistive AI.
+
+Evaluate each future feature with a small experiment, a user problem, reliable data, costs, risks, measures and a rollout rule. For AI, ground output in reviewed sources and member-authorized data, show evidence, handle low confidence and preserve manual control. Check health guidance, account data, messages and financial actions before expanding automation.
+
+## 13. Follow the staged roadmap
+
+### Individual stages
+
+1. Secure foundation, auth, persistence, test isolation and pilot gate.
+2. Workout plans, sessions, tracking, history and real Home analytics.
+3. Nutrition diary, portions, search, barcode, private foods, recipes and sync.
+4. Exercise catalog, rights-cleared demo media and reviewed beginner feedback.
+5. Learn, articles, workout plans, diets, recipes and validated calculators.
+6. Responsive design, typography, themes, accessibility and fixed five-tab navigation.
+7. Verified Chennai gym discovery, directions and optional location.
+8. Real on-device camera coaching with measured validation and privacy controls.
+9. Authorized trainer, owner and business communication expansion.
+
+### Gated owner phases
+
+0. Discovery and architecture baseline.
+1. Organization, entities, branches, permissions, audit and workspaces.
+2. Accounting core and controlled reporting.
+3. Finance operations, expenses, debt, billing and reconciliation.
+4. Memberships, attendance, member services and personal training operations.
+5. CRM, tasks, trials, quotations, classification and conversion.
+6. Business Inbox, WhatsApp sandbox, e-billing, reminders and workflows.
+7. Instagram integration, authorized transport, unified owner queue and CRM handoff.
+8. Purchasing, inventory and equipment.
+9. HR, scheduling, commissions and payroll.
+10. Multi-branch reporting, business intelligence and reviewed insights.
+11. Production operations, support, privacy, performance, device releases and recovery.
+
+Read the current ledger before starting a phase. Prior owner Phases 1–6 have scoped evidence. Reuse those flows and verify regressions affected by new work. Progress is measured against working scenarios and the active release gate.
+
+## 14. Definition of done and handoff
+
+Before closing a stage, run and record the applicable mandatory verification.
+
+- Flutter analysis and all applicable Flutter tests.
+- Backend TypeScript check, build and schema validation.
+- Authorized isolated backend unit and E2E tests, using the governing database rule. Confirm the test target and preserve development databases.
+- Owner web typecheck, lint, build and applicable real browser workflows.
+- Valid credentials, invalid password 401, duplicate signup 409, unverified OAuth 401 and revoked session behavior.
+- User A cannot read, edit, delete or download User B’s data. CLIENT gets 403 for trainer and owner endpoints. Test organization, entity, branch and relationship boundaries.
+- Encrypted vault session and data survive restart as authorized. Offline writes enter the outbox and replay once after reconnection, including after ambiguous network failures.
+- Main workflows fit 390×844 without clipped actions or overflow. Include larger text, keyboard, screen reader and native permission checks as applicable.
+- Financial balance, precision, atomic changes, fiscal restrictions, reversal, partial payment, refund, retry and reconciliation match source records.
+- Exercise media, nutrition data, content, gym sources and calculator outputs are traceable. Real camera claims have recorded evaluation evidence.
+- Provider tests cover consent, expiry, duplicate and delayed events, delivery states, emergency pause and safe recovery. Confirm real delivery only through an authorized environment and evidence.
+- Verify production prerequisites such as correct flags, permissions, reports, monitoring, restore, support and rollback for the relevant release.
+
+Use these exact status labels in reports and IMPLEMENTATION_STATUS.md.
+
+IMPLEMENTED AND VERIFIED
+IMPLEMENTED BUT UNVERIFIED
+PARTIALLY IMPLEMENTED
+UI ONLY
+MOCK DATA
+NOT IMPLEMENTED
+INCORRECT IMPLEMENTATION
+INTENTIONALLY DEFERRED
+
+Each checkpoint must state the revision, working changes, what was delivered, commands and exact outcomes, which environment and flags were tested, remaining defects, and the next concrete action. Carry forward earlier regression coverage. Keep documentation in the existing project structure and preserve history.
+
+Start now by inspecting the actual workspace. Report the exact checkpoint briefly and proceed with the first authorized implementation slice. When an unresolved policy or test dependency blocks one path, name the dependency and continue independent work that can safely advance the milestone.

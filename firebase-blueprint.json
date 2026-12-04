@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated member fitness profile, goals, body metrics, and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Member display name." },
+        "goal": { "type": "string", "enum": ["BUILD_MUSCLE", "LOSE_WEIGHT", "STAY_FIT", "IMPROVE_STRENGTH"] },
+        "experienceLevel": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "unitSystem": { "type": "string", "enum": ["METRIC", "IMPERIAL"] },
+        "themeMode": { "type": "string", "enum": ["DARK", "LIGHT", "SYSTEM"] },
+        "heightCm": { "type": "number", "description": "Member height in centimeters." },
+        "currentWeightKg": { "type": "number", "description": "Current body weight in kilograms." },
+        "targetWeightKg": { "type": "number", "description": "Target body weight in kilograms." },
+        "dailyCalorieGoal": { "type": "integer", "description": "Daily calorie target in kcal." },
+        "proteinGoalG": { "type": "integer", "description": "Daily protein target in grams." },
+        "carbsGoalG": { "type": "integer", "description": "Daily carbohydrate target in grams." },
+        "fatGoalG": { "type": "integer", "description": "Daily fat target in grams." },
+        "onboardingCompleted": { "type": "boolean", "description": "Whether guided onboarding was completed or skipped." },
+        "notificationsEnabled": { "type": "boolean", "description": "Whether workout and meal reminders are enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "goal", "experienceLevel", "unitSystem", "themeMode", "heightCm", "currentWeightKg", "targetWeightKg", "dailyCalorieGoal", "proteinGoalG", "carbsGoalG", "fatGoalG", "onboardingCompleted", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "WorkoutSession": {
+      "title": "WorkoutSession",
+      "description": "Completed or saved workout session with structured exercises and volume metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "dateKey": { "type": "string", "description": "ISO date YYYY-MM-DD in member local timezone." },
+        "durationSec": { "type": "integer" },
+        "workingSets": { "type": "integer" },
+        "totalReps": { "type": "integer" },
+        "totalVolumeKg": { "type": "number" },
+        "estimatedCalories": { "type": "integer" },
+        "exercises": { "type": "array", "description": "Native list of exercise log maps." },
+        "notes": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "dateKey", "durationSec", "workingSets", "totalReps", "totalVolumeKg", "estimatedCalories", "exercises", "notes", "completed", "createdAt", "updatedAt"]
+    },
+    "WorkoutPlan": {
+      "title": "WorkoutPlan",
+      "description": "Reusable custom or cloned workout routine template.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "estimatedMinutes": { "type": "integer" },
+        "exercises": { "type": "array", "description": "Native list of planned exercise maps." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "difficulty", "estimatedMinutes", "exercises", "createdAt", "updatedAt"]
+    },
+    "FoodLog": {
+      "title": "FoodLog",
+      "description": "Immutable nutrient snapshot for a logged meal or snack.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "ISO date YYYY-MM-DD." },
+        "mealType": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"] },
+        "name": { "type": "string" },
+        "servingDescription": { "type": "string" },
+        "calories": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "fiberG": { "type": "number" },
+        "sourceLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "mealType", "name", "servingDescription", "calories", "proteinG", "carbsG", "fatG", "fiberG", "sourceLabel", "createdAt", "updatedAt"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Daily hydration record keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "amountMl": { "type": "integer" },
+        "goalMl": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "amountMl", "goalMl", "createdAt", "updatedAt"]
+    },
+    "WeightLog": {
+      "title": "WeightLog",
+      "description": "Body weight check-in entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "weightKg", "note", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Member profile document isolated strictly to the authenticated user."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "Completed and logged workout sessions for the authenticated user."
+    },
+    "/users/{userId}/plans/{planId}": {
+      "schema": { "$ref": "#/entities/WorkoutPlan" },
+      "description": "Custom and saved workout plans for the authenticated user."
+    },
+    "/users/{userId}/foodLogs/{logId}": {
+      "schema": { "$ref": "#/entities/FoodLog" },
+      "description": "Daily meal and nutrition logs for the authenticated user."
+    },
+    "/users/{userId}/waterLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "Daily water intake totals for the authenticated user."
+    },
+    "/users/{userId}/weightLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WeightLog" },
+      "description": "Body weight trend entries for the authenticated user."
+    }
+  }
+}

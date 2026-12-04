@@ -1,0 +1,15 @@
+# Gradle & Android
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.iml
+.idea/
+
+# Firebase CLI ephemeral debug logs
+*-debug.log
+firestore-debug.log
+firebase-debug.log
+.env

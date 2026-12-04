@@ -1,0 +1,6 @@
+{
+  "name": "Forge Fitness",
+  "description": "Offline-capable Android fitness, workout tracking, clean-room nutrition diary, AI food scanner & nutrition coach, exercise library, and validated fitness tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
